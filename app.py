@@ -2,7 +2,7 @@
 import os
 import uuid
 import json
-
+import socket
 import redis
 from flask import Flask, request, jsonify
 
@@ -677,22 +677,12 @@ def home():
 # HEALTH CHECK
 # --------------------------------------------------
 
-@app.get("/health")
+@app.route("/health")
 def health():
-
-    try:
-        r.ping()
-
-        return {
-            "status": "healthy",
-            "instance": INSTANCE_ID
-        }
-
-    except redis.RedisError:
-        return jsonify({
-            "status": "unhealthy",
-            "error": "Redis unavailable"
-        }), 503
+    return {
+        "status": "healthy",
+        "handled_by": socket.gethostname()
+    }
 
 
 # --------------------------------------------------
