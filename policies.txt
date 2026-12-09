@@ -1,0 +1,30 @@
+POLICY 1: MISSING ITEMS
+
+If a customer reports a missing item,
+the support team must verify the ordered items
+and delivered items.
+
+If an item is confirmed missing,
+the customer may be eligible for a refund
+for that particular item.
+
+POLICY 2: DELIVERY DELAYS
+
+If delivery exceeds the promised delivery time,
+the support team must investigate the delivery status.
+
+Do not automatically promise compensation.
+
+POLICY 3: PAYMENT FAILURE
+
+If payment was deducted but the order was not created,
+the payment transaction must be verified.
+
+Refund eligibility depends on payment verification.
+
+POLICY 4: REFUND APPROVAL
+
+The AI assistant can recommend a refund.
+It cannot execute or approve a financial transaction.
+
+All refunds require authorized human approval.

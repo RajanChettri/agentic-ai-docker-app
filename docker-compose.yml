@@ -1,0 +1,71 @@
+services:
+
+  api:
+    image: ${DOCKERHUB_USER}/quickkart-app:${IMAGE_TAG}
+    build: .
+    container_name: quickkart-api
+
+    command: python app.py
+
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      INSTANCE_ID: api-1
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+    networks:
+      - quickkart-net
+
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: quickkart-redis
+
+    volumes:
+      - redis-data:/data
+
+    command: redis-server --appendonly yes
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+    networks:
+      - quickkart-net
+
+    restart: unless-stopped
+
+  worker:
+    image: ${DOCKERHUB_USER}/quickkart-app:${IMAGE_TAG}
+    build: .
+    command: python worker.py
+
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      GROQ_MODEL: ${GROQ_MODEL}
+      INSTANCE_ID: worker-1
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+    networks:
+      - quickkart-net
+
+    restart: unless-stopped
+
+networks:
+  quickkart-net:
+    driver: bridge
+
+volumes:
+  redis-data:
